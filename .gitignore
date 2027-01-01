@@ -1,0 +1,37 @@
+# Ambiente e segredos
+.env
+.env.local
+.env.*.local
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build / empacotamento
+dist/
+build/
+*.egg-info/
+
+# Resultados pesados de avaliações
+evals/results/
+
+# Frontend (Next.js)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+
+# Arquivos locais do SO / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

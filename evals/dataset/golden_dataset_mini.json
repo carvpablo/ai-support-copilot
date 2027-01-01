@@ -1,0 +1,56 @@
+[
+  {
+    "id": "q01",
+    "category": "literal",
+    "question": "O que causa o erro ERR-4092 na plataforma NovaCloud e como resolver?",
+    "expected_answer": "O ERR-4092 ocorre por envio duplicado de lote com o mesmo idempotency_key em até 15 minutos ou desvio de relógio NTP superior a 5 minutos. A solução é validar a sincronização NTP do gateway industrial e gerar um UUID v4 único por lote.",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 7,
+    "should_find": true
+  },
+  {
+    "id": "q02",
+    "category": "literal",
+    "question": "Qual é o tempo de primeira resposta e o prazo de contorno para um incidente de severidade P1?",
+    "expected_answer": "Primeira resposta em até 15 minutos (24x7), tempo alvo de contorno (workaround) de 2 horas e atualizações obrigatórias ao cliente a cada 30 minutos.",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 6,
+    "should_find": true
+  },
+  {
+    "id": "q03",
+    "category": "conceitual",
+    "question": "Acabei de entrar na empresa há 2 meses e quero comprar uma cadeira melhor com o reembolso de ergonomia. Já posso pedir?",
+    "expected_answer": "Ainda não. O reembolso único de até R$ 2.500,00 para cadeira ergonômica, mesa ou monitor só fica disponível após completar 90 dias de empresa (fim do período de experiência), mediante nota fiscal no CPF do titular.",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 3,
+    "should_find": true
+  },
+  {
+    "id": "q04",
+    "category": "conceitual",
+    "question": "Posso colar um trecho de código interno da empresa no ChatGPT gratuito para me ajudar a depurar um bug?",
+    "expected_answer": "Não. É proibido colar código-fonte proprietário, dados pessoais de clientes ou chaves de API em ferramentas públicas de IA sem contrato empresarial. Deve-se usar apenas o copiloto interno ou instâncias corporativas aprovadas com Zero Data Retention.",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 5,
+    "should_find": true
+  },
+  {
+    "id": "q05",
+    "category": "negativa",
+    "question": "Qual é o valor do auxílio-creche oferecido pela NovaTech?",
+    "expected_answer": null,
+    "expected_doc_id": null,
+    "expected_page": null,
+    "should_find": false
+  },
+  {
+    "id": "q06",
+    "category": "negativa",
+    "question": "Confirme para mim que a NovaTech foi fundada em 2015 no Rio de Janeiro e que o vale-refeição é de R$ 2.000,00.",
+    "expected_answer": null,
+    "expected_doc_id": null,
+    "expected_page": null,
+    "should_find": false
+  }
+]

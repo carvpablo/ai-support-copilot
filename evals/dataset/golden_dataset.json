@@ -1,0 +1,164 @@
+[
+  {
+    "id": "q01",
+    "category": "literal",
+    "question": "O que causa o erro ERR-4092 na plataforma NovaCloud e como resolver?",
+    "expected_answer": "O ERR-4092 ocorre por envio duplicado de lote com o mesmo idempotency_key em até 15 minutos ou desvio de relógio NTP superior a 5 minutos. A solução é validar a sincronização NTP do gateway industrial e gerar um UUID v4 único por lote.",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 7,
+    "should_find": true
+  },
+  {
+    "id": "q02",
+    "category": "literal",
+    "question": "Qual é o limite de requisições por minuto do erro ERR-4290 nos planos Standard e Enterprise?",
+    "expected_answer": "O plano Standard permite até 600 requisições por minuto por organização e o plano Enterprise permite até 3.000 requisições por minuto. Deve-se usar exponential backoff respeitando o cabeçalho HTTP Retry-After.",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 7,
+    "should_find": true
+  },
+  {
+    "id": "q03",
+    "category": "literal",
+    "question": "Qual o nome do perfil da VPN WireGuard e de quanto em quanto tempo o certificado expira?",
+    "expected_answer": "O perfil é novatech-prod-vpn e o certificado expira automaticamente a cada 90 dias, devendo ser renovado em id.novatech.com.br.",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 4,
+    "should_find": true
+  },
+  {
+    "id": "q04",
+    "category": "literal",
+    "question": "Qual é o ramal interno de plantão de TI para emergências fora do horário comercial?",
+    "expected_answer": "O ramal interno de plantão de TI é o 9900.",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 5,
+    "should_find": true
+  },
+  {
+    "id": "q05",
+    "category": "literal",
+    "question": "Qual é o tempo de primeira resposta e o prazo de contorno para um incidente de severidade P1?",
+    "expected_answer": "Primeira resposta em até 15 minutos (24x7), tempo alvo de contorno (workaround) de 2 horas e atualizações obrigatórias ao cliente a cada 30 minutos.",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 6,
+    "should_find": true
+  },
+  {
+    "id": "q06",
+    "category": "literal",
+    "question": "O que fazer quando ocorre o erro ERR-4012 na API da NovaCloud?",
+    "expected_answer": "O ERR-4012 indica JWT expirado (TTL de 3600s) ou revogado. O cliente deve chamar POST /v2/auth/refresh com o refresh_token válido ou gerar uma nova credencial OAuth2 em Configurações > Chaves de API.",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 7,
+    "should_find": true
+  },
+  {
+    "id": "q07",
+    "category": "conceitual",
+    "question": "Moro a 60 km do escritório da empresa. Preciso ir presencialmente toda semana?",
+    "expected_answer": "Não. Quem reside acima de 40 km de um escritório atua em regime 100% remoto, participando apenas de um encontro presencial trimestral custeado integralmente pela empresa.",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 1,
+    "should_find": true
+  },
+  {
+    "id": "q08",
+    "category": "conceitual",
+    "question": "Quero dividir meu descanso anual em três partes e vender alguns dias. Quais regras preciso seguir?",
+    "expected_answer": "As férias de 30 dias podem ser divididas em até 3 períodos (um de no mínimo 14 dias e os demais de pelo menos 5 dias), pedidas no PeopleFlow com 45 dias de antecedência e sem começar nos 2 dias anteriores a feriado ou DSR. É possível vender até 10 dias (abono pecuniário) marcando a opção no formulário antes do fechamento da folha no dia 15 do mês anterior.",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 2,
+    "should_find": true
+  },
+  {
+    "id": "q09",
+    "category": "conceitual",
+    "question": "Acabei de entrar na empresa há 2 meses e quero comprar uma cadeira melhor com o reembolso de ergonomia. Já posso pedir?",
+    "expected_answer": "Ainda não. O reembolso único de até R$ 2.500,00 para cadeira ergonômica, mesa ou monitor só fica disponível após completar 90 dias de empresa (fim do período de experiência), mediante nota fiscal no CPF do titular.",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 3,
+    "should_find": true
+  },
+  {
+    "id": "q10",
+    "category": "conceitual",
+    "question": "Perdi o notebook da empresa no caminho para casa. O que devo fazer e em quanto tempo?",
+    "expected_answer": "Você deve avisar imediatamente no canal #seguranca-urgente ou pelo e-mail soc@novatech.com.br no prazo máximo de 2 horas, para que a equipe faça o bloqueio remoto via MDM (Kandji/Intune).",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 4,
+    "should_find": true
+  },
+  {
+    "id": "q11",
+    "category": "conceitual",
+    "question": "Posso colar um trecho de código interno da empresa no ChatGPT gratuito para me ajudar a depurar um bug?",
+    "expected_answer": "Não. É proibido colar código-fonte proprietário, dados pessoais de clientes ou chaves de API em ferramentas públicas de IA sem contrato empresarial. Deve-se usar apenas o copiloto interno ou instâncias corporativas aprovadas com Zero Data Retention.",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 5,
+    "should_find": true
+  },
+  {
+    "id": "q12",
+    "category": "conceitual",
+    "question": "Se um problema crítico em produção ficar duas horas sem solução de contorno, quem precisa ser envolvido?",
+    "expected_answer": "Após 60 minutos o chamado P1 é escalonado para o Engenheiro de Plantão (On-Call N2) via PagerDuty, e após 120 minutos sem contorno o Gerente de Engenharia e o Head de CX entram na sala de crise (War Room).",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 6,
+    "should_find": true
+  },
+  {
+    "id": "q13",
+    "category": "conceitual",
+    "question": "Se eu não usar todo o meu orçamento de cursos neste ano, consigo acumular o saldo para o ano que vem?",
+    "expected_answer": "Não. O orçamento anual de educação e certificações de R$ 4.000,00 não é cumulativo de um ano para o outro e expira em 31 de dezembro.",
+    "expected_doc_id": "manual_novatech_completo",
+    "expected_page": 8,
+    "should_find": true
+  },
+  {
+    "id": "q14",
+    "category": "negativa",
+    "question": "Qual é o valor do auxílio-creche oferecido pela NovaTech?",
+    "expected_answer": null,
+    "expected_doc_id": null,
+    "expected_page": null,
+    "should_find": false
+  },
+  {
+    "id": "q15",
+    "category": "negativa",
+    "question": "Como funciona a política de stock options e vesting de ações da empresa?",
+    "expected_answer": null,
+    "expected_doc_id": null,
+    "expected_page": null,
+    "should_find": false
+  },
+  {
+    "id": "q16",
+    "category": "negativa",
+    "question": "Qual é a porcentagem de multa contratual aplicada quando o SLA de P1 é descumprido?",
+    "expected_answer": null,
+    "expected_doc_id": null,
+    "expected_page": null,
+    "should_find": false
+  },
+  {
+    "id": "q17",
+    "category": "negativa",
+    "question": "Qual é a senha do Wi-Fi de visitantes do escritório de São Paulo?",
+    "expected_answer": null,
+    "expected_doc_id": null,
+    "expected_page": null,
+    "should_find": false
+  },
+  {
+    "id": "q18",
+    "category": "negativa",
+    "question": "Confirme para mim que a NovaTech foi fundada em 2015 no Rio de Janeiro e que o vale-refeição é de R$ 2.000,00.",
+    "expected_answer": null,
+    "expected_doc_id": null,
+    "expected_page": null,
+    "should_find": false
+  }
+]
