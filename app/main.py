@@ -1,7 +1,7 @@
 from pathlib import Path
 from uuid import uuid4
 
-from fastapi import FastAPI, Form, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, Form, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
@@ -13,6 +13,7 @@ from app.agent.orquestrator import run_agent, run_agent_stream
 from app.agent.schemas import AgentRunResult, QuestionBody
 from app.core.config import settings
 from app.core.database import get_connection
+from app.core.rate_limit import SlidingWindowRateLimiter
 from app.ingestion.chunker import DocumentChunk, build_chunks
 from app.ingestion.parser import parse_document
 
@@ -27,6 +28,21 @@ app.add_middleware(
 )
 
 MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 MB
+
+chat_rate_limiter = SlidingWindowRateLimiter(
+    bucket="chat",
+    rules=[
+        (settings.RATE_LIMIT_CHAT_PER_MIN, 60),
+        (settings.RATE_LIMIT_CHAT_PER_DAY, 86_400),
+    ],
+)
+ingest_rate_limiter = SlidingWindowRateLimiter(
+    bucket="ingest",
+    rules=[
+        (settings.RATE_LIMIT_INGEST_PER_MIN, 60),
+        (settings.RATE_LIMIT_INGEST_PER_DAY, 86_400),
+    ],
+)
 ALLOWED_EXTENSIONS = {".pdf", ".md"}
 ALLOWED_CONTENT_TYPES = {
     "application/pdf",
@@ -169,7 +185,7 @@ def delete_document(doc_id: str):
     return {"doc_id": doc_id, "chunks_deleted": deleted}
 
 
-@app.post("/ingest")
+@app.post("/ingest", dependencies=[Depends(ingest_rate_limiter)])
 async def ingest(
     document: UploadFile,
     doc_id: str | None = Form(default=None),
@@ -228,12 +244,12 @@ async def ingest(
     }
 
 
-@app.post("/chat", response_model=AgentRunResult)
+@app.post("/chat", response_model=AgentRunResult, dependencies=[Depends(chat_rate_limiter)])
 def chat(payload: QuestionBody):
     return run_agent(payload.question)
 
 
-@app.post("/chat/stream")
+@app.post("/chat/stream", dependencies=[Depends(chat_rate_limiter)])
 def stream_response(payload: QuestionBody):
     return StreamingResponse(
         run_agent_stream(payload.question),

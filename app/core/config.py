@@ -20,6 +20,11 @@ class Settings(BaseSettings):
         "http://localhost:3000,http://127.0.0.1:3000"
     )
 
+    RATE_LIMIT_CHAT_PER_MIN: int = 5
+    RATE_LIMIT_CHAT_PER_DAY: int = 20
+    RATE_LIMIT_INGEST_PER_MIN: int = 3
+    RATE_LIMIT_INGEST_PER_DAY: int = 15
+
     LANGFUSE_PUBLIC_KEY: str
     LANGFUSE_SECRET_KEY: str
     LANGFUSE_HOST: str
